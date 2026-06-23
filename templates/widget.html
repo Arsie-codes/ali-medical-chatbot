@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  Ali Medical Complex — Widget Test Page
+  ========================================
+  This is a demo/test page to preview the chatbot widget in isolation.
+  It simulates a typical clinic website and embeds the chatbot via script tag.
+
+  Open this file by visiting: http://localhost:5000/templates/widget.html
+  Or use it as a reference for how to embed the chatbot on a real website.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Medical Complex — Chatbot Demo</title>
+  <style>
+    /* Simple demo page styles — not part of the widget */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f9ff;
+      color: #1a1a2e;
+    }
+
+    /* Simulated clinic website header */
+    .demo-header {
+      background: linear-gradient(135deg, #0077B6, #00B4D8);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .demo-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .demo-header p {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    /* Demo content area */
+    .demo-content {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .demo-card {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .demo-card h2 {
+      font-size: 18px;
+      color: #0077B6;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .demo-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #4B5563;
+    }
+
+    .demo-card .embed-code {
+      background: #1A1A2E;
+      color: #90E0EF;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      margin-top: 12px;
+      word-break: break-all;
+    }
+
+    .demo-badge {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #16A34A;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* Simulated page sections */
+    .demo-services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .demo-service-item {
+      background: #F0F7FF;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13px;
+      color: #0077B6;
+      font-weight: 500;
+      text-align: center;
+      border: 1px solid #BAE6FD;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simulated clinic website content -->
+  <div class="demo-header">
+    <div>
+      <h1>🏥 Ali Medical Complex</h1>
+      <p>Your Health, Our Priority — Comprehensive Healthcare Services</p>
+    </div>
+  </div>
+
+  <div class="demo-content">
+
+    <div class="demo-card">
+      <span class="demo-badge">✓ Chatbot Active</span>
+      <h2>Chatbot Widget Demo</h2>
+      <p>
+        This page demonstrates the Ali Medical Complex chatbot widget embedded into a website.
+        The floating chat button is visible in the <strong>bottom-right corner</strong> of the screen.
+        Click it to open the chatbot!
+      </p>
+      <p style="margin-top: 10px;">
+        On your real website, you install the chatbot by adding just one line before your <code>&lt;/body&gt;</code> tag:
+      </p>
+      <div class="embed-code">
+        &lt;script src="https://your-domain.com/chatbot.js"&gt;&lt;/script&gt;
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Our Services</h2>
+      <p>Ali Medical Complex offers comprehensive healthcare services for you and your family.</p>
+      <div class="demo-services">
+        <div class="demo-service-item">General Medicine</div>
+        <div class="demo-service-item">Pediatrics</div>
+        <div class="demo-service-item">Cardiology</div>
+        <div class="demo-service-item">Orthopedics</div>
+        <div class="demo-service-item">Laboratory</div>
+        <div class="demo-service-item">Emergency Care</div>
+        <div class="demo-service-item">Pharmacy</div>
+        <div class="demo-service-item">Radiology</div>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <h2>Contact Us</h2>
+      <p>
+        📞 <strong>Phone:</strong> +1 (555) 123-4567<br>
+        🚨 <strong>Emergency:</strong> +1 (555) 911-0000<br>
+        📧 <strong>Email:</strong> info@alimedicalcomplex.com<br>
+        📍 <strong>Address:</strong> 123 Healthcare Avenue, Medical City, CA 90210
+      </p>
+    </div>
+
+  </div>
+
+  <!--
+    ═══════════════════════════════════════════
+    CHATBOT EMBED CODE — This is all you need!
+    Replace the src URL with your server's URL.
+    ═══════════════════════════════════════════
+  -->
+  <script src="http://localhost:5000/chatbot.js"></script>
+
+</body>
+</html>

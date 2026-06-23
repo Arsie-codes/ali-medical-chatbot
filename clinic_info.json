@@ -1,0 +1,67 @@
+{
+  "clinic": {
+    "name": "Ali Medical Complex",
+    "tagline": "Your Health, Our Priority",
+    "phone": "+1 (555) 123-4567",
+    "emergency_phone": "+1 (555) 911-0000",
+    "email": "info@alimedicalcomplex.com",
+    "website": "https://alimedicalcomplex.com",
+    "address": {
+      "street": "123 Healthcare Avenue",
+      "city": "Medical City",
+      "state": "CA",
+      "zip": "90210",
+      "country": "USA"
+    },
+    "working_hours": {
+      "monday_friday": "8:00 AM – 8:00 PM",
+      "saturday": "9:00 AM – 5:00 PM",
+      "sunday": "10:00 AM – 2:00 PM",
+      "emergency": "24/7 Emergency Services Available"
+    },
+    "departments": [
+      "General Medicine",
+      "Pediatrics",
+      "Cardiology",
+      "Orthopedics",
+      "Gynecology & Obstetrics",
+      "Dermatology",
+      "ENT (Ear, Nose & Throat)",
+      "Ophthalmology",
+      "Neurology",
+      "Psychiatry & Mental Health"
+    ],
+    "services": [
+      "Outpatient Consultations",
+      "Inpatient Care",
+      "Emergency & Trauma Care",
+      "Laboratory & Diagnostics",
+      "Radiology (X-Ray, Ultrasound, MRI)",
+      "Pharmacy",
+      "Physiotherapy",
+      "Vaccination & Immunization",
+      "Health Screenings & Check-ups",
+      "Telemedicine Consultations"
+    ],
+    "insurance": [
+      "Aetna",
+      "Blue Cross Blue Shield",
+      "Cigna",
+      "UnitedHealthcare",
+      "Humana",
+      "Medicare",
+      "Medicaid",
+      "Most major private insurance plans"
+    ],
+    "appointment_booking": {
+      "online": "https://alimedicalcomplex.com/book",
+      "phone": "+1 (555) 123-4567",
+      "walk_ins": "Welcome during non-peak hours"
+    },
+    "social_media": {
+      "facebook": "https://facebook.com/alimedicalcomplex",
+      "instagram": "https://instagram.com/alimedicalcomplex",
+      "twitter": "https://twitter.com/alimedicalcomplex"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Clinic Timings",
+      "question": "What are the clinic's opening hours?",
+      "answer": "Ali Medical Complex is open Monday to Friday from 8:00 AM to 8:00 PM, Saturday from 9:00 AM to 5:00 PM, and Sunday from 10:00 AM to 2:00 PM. Our Emergency department operates 24 hours a day, 7 days a week, including all public holidays."
+    },
+    {
+      "id": 2,
+      "category": "Appointment Booking",
+      "question": "How can I book an appointment?",
+      "answer": "You can book an appointment in three convenient ways: (1) Online at alimedicalcomplex.com/book, (2) By calling our reception at +1 (555) 123-4567 during working hours, or (3) Walk-in visits are welcome during non-peak hours. For specialist consultations, we recommend booking in advance to secure your preferred time slot."
+    },
+    {
+      "id": 3,
+      "category": "Doctor Availability",
+      "question": "How do I know which doctors are available?",
+      "answer": "Our team of experienced doctors is available across multiple specialties including General Medicine, Pediatrics, Cardiology, Orthopedics, Gynecology, Dermatology, ENT, Ophthalmology, Neurology, and Psychiatry. For specific doctor availability and scheduling, please call our reception at +1 (555) 123-4567 or visit our website to check real-time availability and book directly."
+    },
+    {
+      "id": 4,
+      "category": "Emergency Services",
+      "question": "Does the clinic provide emergency services?",
+      "answer": "Yes! Ali Medical Complex has a fully equipped Emergency & Trauma Care unit that operates 24/7, every day of the year including holidays. For life-threatening emergencies, please call our emergency line at +1 (555) 911-0000 or dial 911 for immediate assistance. Our emergency team is trained to handle all critical medical situations."
+    },
+    {
+      "id": 5,
+      "category": "Laboratory Services",
+      "question": "What laboratory and diagnostic services are available?",
+      "answer": "Our state-of-the-art diagnostic center offers a full range of laboratory tests including blood work, urine analysis, cultures, and hormone panels. We also provide advanced imaging services such as Digital X-Ray, Ultrasound, MRI, and CT Scans. Results for most standard tests are available within 24–48 hours. For urgent cases, same-day results may be arranged. Please consult your doctor for a referral to our lab."
+    },
+    {
+      "id": 6,
+      "category": "Insurance Acceptance",
+      "question": "Which insurance plans does the clinic accept?",
+      "answer": "Ali Medical Complex accepts a wide range of insurance plans including Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Humana, Medicare, and Medicaid, as well as most major private insurance plans. We recommend calling our billing department at +1 (555) 123-4567 before your visit to confirm coverage for specific services. Our staff can also assist you with insurance verification and claims."
+    },
+    {
+      "id": 7,
+      "category": "Pharmacy Services",
+      "question": "Is there a pharmacy at the clinic?",
+      "answer": "Yes, Ali Medical Complex has an in-house pharmacy located on the ground floor, open during clinic hours (Monday–Friday 8 AM–8 PM, Saturday 9 AM–5 PM, Sunday 10 AM–2 PM). Our pharmacists can fill prescriptions issued by our doctors, provide medication counseling, and stock a wide range of over-the-counter medications and health products. The emergency pharmacy window is available 24/7 for urgent medication needs."
+    },
+    {
+      "id": 8,
+      "category": "Contact Information",
+      "question": "How can I contact Ali Medical Complex?",
+      "answer": "You can reach us through multiple channels: General Inquiries: +1 (555) 123-4567 | Emergency Line: +1 (555) 911-0000 | Email: info@alimedicalcomplex.com | Website: alimedicalcomplex.com | We are also available on Facebook, Instagram, and Twitter @alimedicalcomplex. Our reception team is available during working hours to assist with appointments, queries, and all general information."
+    },
+    {
+      "id": 9,
+      "category": "Clinic Location",
+      "question": "Where is Ali Medical Complex located?",
+      "answer": "Ali Medical Complex is located at 123 Healthcare Avenue, Medical City, CA 90210, USA. We are conveniently situated near the city center with ample parking available. Public transport options include Bus Routes 12 and 45 which stop directly outside the clinic. For detailed directions, visit our website or use Google Maps to navigate to 'Ali Medical Complex, Medical City, CA'."
+    },
+    {
+      "id": 10,
+      "category": "General Patient Guidance",
+      "question": "What should I bring to my first appointment?",
+      "answer": "For your first visit to Ali Medical Complex, please bring: (1) A valid government-issued photo ID (passport or driver's license), (2) Your insurance card and policy details, (3) A list of current medications and dosages, (4) Any previous medical records, test results, or referral letters relevant to your visit, (5) Completed patient registration form (available on our website to fill out in advance). Arriving 15 minutes early is recommended to complete any remaining paperwork. For children, a parent or legal guardian must be present."
+    }
+  ]
+}

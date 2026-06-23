@@ -1,0 +1,533 @@
+/*
+ * Ali Medical Complex — Chatbot Widget Styles
+ * =============================================
+ * Professional medical clinic design.
+ * All styles are scoped to the #amc-chatbot-* namespace
+ * to avoid conflicts with the host website's CSS.
+ */
+
+/* ─── CSS Variables — easy to customize ─── */
+:root {
+  --amc-primary: #0077B6;        /* Main blue — clinic brand color */
+  --amc-primary-dark: #005f8e;   /* Darker blue for hover states */
+  --amc-primary-light: #90E0EF;  /* Light blue for accents */
+  --amc-secondary: #00B4D8;      /* Secondary accent color */
+  --amc-white: #FFFFFF;
+  --amc-light-bg: #F0F7FF;       /* Light blue background for chat area */
+  --amc-user-bubble: #0077B6;    /* User message bubble color */
+  --amc-bot-bubble: #FFFFFF;     /* Bot message bubble background */
+  --amc-text: #1A1A2E;           /* Main text color */
+  --amc-text-light: #6B7280;     /* Lighter text for timestamps etc */
+  --amc-border: #E5E7EB;         /* Border color */
+  --amc-shadow: 0 8px 32px rgba(0, 119, 182, 0.25);
+  --amc-shadow-btn: 0 4px 20px rgba(0, 119, 182, 0.4);
+  --amc-radius: 16px;
+  --amc-radius-msg: 18px;
+  --amc-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --amc-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --amc-widget-width: 380px;
+  --amc-widget-height: 580px;
+}
+
+/* ─── Reset for widget elements only ─── */
+#amc-chatbot-container *,
+#amc-chatbot-toggle * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--amc-font);
+}
+
+/* ─── Floating Toggle Button ─────────────────────────────── */
+#amc-chatbot-toggle {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(135deg, var(--amc-primary) 0%, var(--amc-secondary) 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--amc-shadow-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  border: none;
+  outline: none;
+  transition: var(--amc-transition);
+  animation: amc-pulse 3s infinite;
+}
+
+#amc-chatbot-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(0, 119, 182, 0.55);
+}
+
+#amc-chatbot-toggle:active {
+  transform: scale(0.96);
+}
+
+/* Pulse animation to draw attention */
+@keyframes amc-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0.5); }
+  70%  { box-shadow: 0 0 0 14px rgba(0, 119, 182, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0); }
+}
+
+/* Chat icon inside toggle button */
+#amc-chatbot-toggle .amc-icon-chat,
+#amc-chatbot-toggle .amc-icon-close {
+  position: absolute;
+  transition: var(--amc-transition);
+  color: white;
+}
+
+#amc-chatbot-toggle .amc-icon-close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* Swap icons when chat is open */
+#amc-chatbot-toggle.amc-open .amc-icon-chat {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+#amc-chatbot-toggle.amc-open .amc-icon-close {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Notification badge */
+#amc-notification-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 20px;
+  height: 20px;
+  background: #EF4444;
+  border-radius: 50%;
+  border: 2px solid white;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: var(--amc-transition);
+}
+
+#amc-notification-badge.amc-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── Main Chat Widget Container ──────────────────────────── */
+#amc-chatbot-container {
+  position: fixed;
+  bottom: 105px;
+  right: 28px;
+  width: var(--amc-widget-width);
+  height: var(--amc-widget-height);
+  background: var(--amc-white);
+  border-radius: var(--amc-radius);
+  box-shadow: var(--amc-shadow);
+  display: flex;
+  flex-direction: column;
+  z-index: 999998;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+  transition: var(--amc-transition);
+  border: 1px solid rgba(0, 119, 182, 0.15);
+}
+
+/* Widget open state */
+#amc-chatbot-container.amc-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* ─── Widget Header ────────────────────────────────────────── */
+#amc-chat-header {
+  background: linear-gradient(135deg, var(--amc-primary) 0%, var(--amc-secondary) 100%);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Clinic logo / avatar in header */
+#amc-header-avatar {
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+#amc-header-avatar svg {
+  color: white;
+}
+
+/* Header text block */
+#amc-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#amc-header-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#amc-header-status {
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.amc-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ADE80;
+  border-radius: 50%;
+  animation: amc-blink 2s infinite;
+}
+
+@keyframes amc-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Close button in header */
+#amc-close-btn {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+#amc-close-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ─── Messages Area ────────────────────────────────────────── */
+#amc-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  background: var(--amc-light-bg);
+  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Custom scrollbar */
+#amc-messages::-webkit-scrollbar {
+  width: 4px;
+}
+#amc-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+#amc-messages::-webkit-scrollbar-thumb {
+  background: var(--amc-primary-light);
+  border-radius: 4px;
+}
+
+/* ─── Message Bubbles ──────────────────────────────────────── */
+.amc-message {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  animation: amc-slide-in 0.3s ease-out;
+  max-width: 100%;
+}
+
+@keyframes amc-slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bot messages — aligned left */
+.amc-message.amc-bot {
+  align-self: flex-start;
+}
+
+/* User messages — aligned right */
+.amc-message.amc-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* Small bot avatar next to message */
+.amc-msg-avatar {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--amc-primary), var(--amc-secondary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* Message bubble */
+.amc-bubble {
+  padding: 10px 14px;
+  border-radius: var(--amc-radius-msg);
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 265px;
+  word-wrap: break-word;
+  position: relative;
+}
+
+/* Bot bubble */
+.amc-message.amc-bot .amc-bubble {
+  background: var(--amc-bot-bubble);
+  color: var(--amc-text);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* User bubble */
+.amc-message.amc-user .amc-bubble {
+  background: var(--amc-user-bubble);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Timestamp under message */
+.amc-timestamp {
+  font-size: 10px;
+  color: var(--amc-text-light);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.amc-message.amc-user .amc-timestamp {
+  text-align: right;
+}
+
+/* ─── Typing Indicator ─────────────────────────────────────── */
+#amc-typing-indicator {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  align-self: flex-start;
+  animation: amc-slide-in 0.3s ease-out;
+}
+
+.amc-typing-bubble {
+  background: var(--amc-bot-bubble);
+  border-radius: var(--amc-radius-msg);
+  border-bottom-left-radius: 4px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.amc-typing-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--amc-primary-light);
+  border-radius: 50%;
+  animation: amc-typing-bounce 1.2s infinite;
+}
+
+.amc-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.amc-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes amc-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); background: var(--amc-primary-light); }
+  30%            { transform: translateY(-6px); background: var(--amc-primary); }
+}
+
+/* ─── Quick Reply Chips ────────────────────────────────────── */
+#amc-quick-replies {
+  padding: 8px 14px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--amc-light-bg);
+  flex-shrink: 0;
+}
+
+.amc-quick-reply {
+  background: white;
+  border: 1.5px solid var(--amc-primary);
+  color: var(--amc-primary);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--amc-transition);
+  white-space: nowrap;
+}
+
+.amc-quick-reply:hover {
+  background: var(--amc-primary);
+  color: white;
+}
+
+/* ─── Input Area ───────────────────────────────────────────── */
+#amc-input-area {
+  padding: 12px 14px 14px;
+  background: white;
+  border-top: 1px solid var(--amc-border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+#amc-input {
+  flex: 1;
+  border: 1.5px solid var(--amc-border);
+  border-radius: 24px;
+  padding: 9px 16px;
+  font-size: 14px;
+  color: var(--amc-text);
+  outline: none;
+  resize: none;
+  max-height: 80px;
+  overflow-y: auto;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+  background: #FAFAFA;
+  font-family: var(--amc-font);
+}
+
+#amc-input:focus {
+  border-color: var(--amc-primary);
+  background: white;
+}
+
+#amc-input::placeholder {
+  color: #9CA3AF;
+}
+
+#amc-send-btn {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--amc-primary), var(--amc-secondary));
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--amc-transition);
+  color: white;
+}
+
+#amc-send-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 3px 12px rgba(0, 119, 182, 0.4);
+}
+
+#amc-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Footer ───────────────────────────────────────────────── */
+#amc-footer {
+  padding: 6px 14px 8px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--amc-text-light);
+  background: white;
+  border-top: 1px solid var(--amc-border);
+}
+
+#amc-footer a {
+  color: var(--amc-primary);
+  text-decoration: none;
+}
+
+/* ─── Error message styling ────────────────────────────────── */
+.amc-error-bubble {
+  background: #FEF2F2 !important;
+  color: #DC2626 !important;
+  border: 1px solid #FECACA !important;
+}
+
+/* ─── Welcome / Greeting Card ──────────────────────────────── */
+.amc-welcome-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  margin-bottom: 4px;
+  border-left: 3px solid var(--amc-primary);
+}
+
+.amc-welcome-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amc-primary);
+  margin-bottom: 6px;
+}
+
+.amc-welcome-card p {
+  font-size: 13px;
+  color: var(--amc-text);
+  line-height: 1.5;
+}
+
+/* ─── Mobile Responsive ────────────────────────────────────── */
+@media (max-width: 480px) {
+  #amc-chatbot-container {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  #amc-chatbot-toggle {
+    bottom: 20px;
+    right: 20px;
+  }
+}

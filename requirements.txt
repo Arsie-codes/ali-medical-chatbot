@@ -1,0 +1,15 @@
+# Ali Medical Complex Chatbot — Python Dependencies
+# ==================================================
+# Install with: pip install -r requirements.txt
+#
+# Version notes:
+#   openai>=1.52.0 is required — versions <1.52.0 pass a `proxies` kwarg
+#   to httpx.Client which was removed in httpx 0.28.0, causing a TypeError.
+#   We pin to 1.109.1 (latest stable 1.x) for maximum compatibility.
+
+flask==3.0.3
+flask-cors==4.0.1
+flask-limiter==3.8.0
+openai==1.109.1
+httpx==0.28.1
+python-dotenv==1.0.1
